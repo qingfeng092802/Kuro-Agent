@@ -1,0 +1,32 @@
+.projectmem/events.jsonl
+.projectmem/watch.pid
+.projectmem/watch.log
+.projectmem/structure.json
+
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+dist/
+*.tsbuildinfo
+
+# SQLite session databases and local runtime state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+.kuro/
+
+# Local reference snapshots, archives, and tooling caches
+_ref/
+archive/
+.pnpm-store/
+.pydeps/
+.ffmpeg-tmp/
+.frames/
+.codegraph/
+.workbuddy/
+掘金_PaiCLI_Agent面试题_原文.*

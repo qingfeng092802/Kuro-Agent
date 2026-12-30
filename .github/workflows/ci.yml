@@ -1,0 +1,45 @@
+name: Kuro CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python test deps
+        run: python -m pip install pytest
+
+      - name: Run Python core & security tests
+        run: python -m pytest kuro/verify -v
+
+      - name: Install Kuro Web dependencies
+        working-directory: Kuro Web
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify NDJSON -> WS protocol contract
+        run: node --experimental-strip-types kuro/verify/bridge-check.mjs
+
+      - name: Run server unit & integration tests
+        working-directory: Kuro Web
+        run: pnpm --filter server test
+
+      - name: Lint and build Kuro Web
+        working-directory: Kuro Web
+        run: pnpm lint && pnpm build

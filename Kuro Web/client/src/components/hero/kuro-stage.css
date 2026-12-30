@@ -1,0 +1,203 @@
+/* Kuro hero demo — tokens mapped from the Kuro Web client:
+   canvas #f8fafc（surface-app），surface 白，ink #111827（mist），
+   accent #2563EB（kuro-azure），success #059669（state-success）。
+   由 ai-chat gold 改写：布局、裁切、行距、节拍保持 gold 结构。 */
+
+.kh .ss-stage {
+  overflow: hidden;
+  background: linear-gradient(145deg, #F1F5F9 0%, #EFF6FF 100%);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+/* Pinned top and sides, off the bottom just under the composer */
+.kh-win {
+  position: absolute;
+  top: 28px;
+  left: 56px;
+  width: 528px;
+  height: 460px;
+}
+
+.kh-body {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  /* The composer ends 28px above the stage's edge: the window runs off
+     below it, never at it */
+  padding: 16px 20px 56px;
+  background: var(--ss-surface);
+}
+
+/* The thread sits at the bottom, over the composer, the way chat apps
+   anchor it; older content goes up out of the window */
+.kh-thread {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 0;
+  padding-bottom: 14px;
+  overflow: hidden;
+  /* 顶部淡出：行被推出可视区时先变淡（motion.md：keep it faint until the edge has passed） */
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+.kh-turn--past {
+  display: grid;
+  gap: 8px;
+}
+
+.kh-past-q {
+  justify-self: end;
+}
+
+.kh-q {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.kh-q .ss-text {
+  max-width: 76%;
+  white-space: normal;
+  text-wrap: pretty;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--ss-accent) 12%, var(--ss-surface));
+  color: var(--ss-text-strong);
+  font-size: 13px;
+}
+
+.kh-thinking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kh-thinking-label {
+  color: var(--ss-text);
+  font-size: 13px;
+}
+
+/* 工具行：Kuro 的招牌内容。真实行、真实文件名；
+   行内：图标 + 粗短名 + 弱化的路径 + 尾部的 Check。 */
+.kh-tools {
+  display: grid;
+  gap: 6px;
+}
+
+.kh-tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--ss-ink-1) 4%, var(--ss-surface));
+}
+
+.kh-tool-icon {
+  color: var(--ss-text);
+  flex: none;
+}
+
+.kh-tool-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+  letter-spacing: 0.02em;
+  font-family: var(--ss-mono, ui-monospace, "SF Mono", Menlo, monospace);
+}
+
+.kh-tool-path {
+  font-size: 12px;
+  color: var(--ss-text);
+  opacity: 0.75;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.kh-tool-check {
+  flex: none;
+  margin-left: auto;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.kh-tool[data-done] .kh-tool-check {
+  opacity: 1;
+}
+
+.kh-a {
+  display: grid;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.kh-a[data-on] {
+  opacity: 1;
+}
+
+.kh-stream {
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+/* 完成胶囊：真实统计，success tone，落在最后 */
+.kh-pill-collapse {
+  width: fit-content;
+}
+
+.kh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: color-mix(in oklab, #059669 11%, var(--ss-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #059669 22%, transparent);
+  color: #047857;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.kh-pill-check {
+  flex: none;
+}
+
+.kh-pill-text {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact embedded Hero: full unclipped window inside subtle cool-tint backdrop */
+.kh .ss-stage[data-layout="compact"] .kh-win {
+  top: 16px;
+  left: 16px;
+  width: 316px;
+  height: 254px;
+}
+.kh .ss-stage[data-layout="compact"] .kh-thread {
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 0;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.kh .ss-stage[data-layout="compact"] .kh-body {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  background: var(--ss-surface);
+}
+
+.kh-bar-clock {
+  color: var(--ss-text);
+}

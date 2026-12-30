@@ -1,0 +1,20 @@
+[project]
+name = "kuro-agent"
+version = "0.1.0"
+description = "Kuro Agent - a terminal AI agent core with an NDJSON event stream bridge"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+kuro = "kuro.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kuro"]
+
+[tool.pytest.ini_options]
+testpaths = ["verify"]
+asyncio_default_fixture_loop_scope = "function"
